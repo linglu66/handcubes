@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isometric Cube Plane</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000000;
+            font-family: Arial, sans-serif;
+        }
+        
+        canvas {
+            display: block;
+        }
+        
+        .info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .technical-display {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: white;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            min-width: 200px;
+            border: 1px solid #333;
+        }
+        
+        .technical-display .label {
+            color: #aaa;
+            font-size: 10px;
+        }
+        
+        .technical-display .value {
+            color: #fff;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        #webcam {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(-1); /* Center horizontally and mirror */
+            width: 400px;
+            height: 300px;
+            border: 2px solid white;
+            border-radius: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h3>Isometric Cube Plane</h3>
+        <p>Arrow Keys: Rotate camera | Z: Zoom In | X: Zoom Out</p>
+        <p>Mouse: Click & Drag the white ball to create gravity!</p>
+        <p><strong>Hand Tracking:</strong> Move left/right - ball follows with momentum | Close fist for max gravity | Ball bounces at edges</p>
+    </div>
+    
+    <div class="technical-display">
+        <div><span class="label">GRAVITY FIELD:</span><span class="value" id="gravity-value">0.000</span></div>
+        <div><span class="label">SPHERE POS:</span></div>
+        <div><span class="label">  X:</span><span class="value" id="pos-x">0.00</span></div>
+        <div><span class="label">  Y:</span><span class="value" id="pos-y">7.50</span></div>
+        <div><span class="label">  Z:</span><span class="value" id="pos-z">0.00</span></div>
+        <div><span class="label">VELOCITY:</span><span class="value" id="velocity">0.000</span></div>
+        <div><span class="label">CAM ZOOM:</span><span class="value" id="cam-zoom">50.0</span></div>
+    </div>
+    
+    <video id="webcam" playsinline></video>
+    
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
